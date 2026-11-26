@@ -39,6 +39,7 @@ public class Player_Script_New : MonoBehaviour
     private Player_Animation_New playerAnimation;
     private Player_WeaponController_New playerWeaponController;
     private Player_SkillController_New playerSkillController;
+    private Player_ShieldContorller_New playerShieldController;
 
     // コンポーネントの参照
     private CharacterController characterController;
@@ -70,6 +71,7 @@ public class Player_Script_New : MonoBehaviour
         playerWeaponController = GetComponent<Player_WeaponController_New>();
         characterController = GetComponent<CharacterController>();
         playerSkillController = GetComponent<Player_SkillController_New>();
+        playerShieldController = GetComponent<Player_ShieldContorller_New>();
 
         if (characterController != null)
         {
@@ -242,12 +244,11 @@ public class Player_Script_New : MonoBehaviour
 #endif
     }
 
-    /// <summary>
-    /// ブロック入力と現在のアクション状態からブロックアニメーションを切り替えるメソッド
-    /// </summary>
+    /// <summary>/// ブロック入力と現在のアクション状態からブロックアニメーションを切り替えるメソッド/// </summary>
     private void UpdateBlockState()
     {
-        bool canBlock = isGrounded && !isRolling && !isAttacking && !isCharging;
+        bool hasUsableShield = playerShieldController != null && playerShieldController.CanGuard(CurrentStamina);
+        bool canBlock = isGrounded && !isRolling && !isAttacking && !isCharging && hasUsableShield;
         bool shouldBlock = canBlock && playerInput != null && playerInput.IsBlockInput;
 
         if (isBlocking != shouldBlock)
@@ -261,32 +262,61 @@ public class Player_Script_New : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// ダメージを受ける処理を行うメソッド
-    /// </summary>
+    /// <summary> /// ダメージを受ける処理を行うメソッド/// </summary>
     public void TakeDamage(float damage)
     {
         if (isDead || damage <= 0f) return;
 
-        CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
+        float finalDamage = damage;
+        bool isGuardSuccess = false;
+
+        // ガード中なら盾コントローラーを通してダメージ軽減・スタミナ消費を計算
+        if (isBlocking && playerShieldController != null)
+        {
+            finalDamage = playerShieldController.CalculateGuardedDamage(
+                damage,
+                CurrentStamina,
+                out float staminaCost,
+                out isGuardSuccess
+            );
+
+            // スタミナ消費の反映
+            if (staminaCost > 0f)
+            {
+                CurrentStamina = Mathf.Max(0f, CurrentStamina - staminaCost);
+                staminaRegenTimer = playerSO.StaminaRegenDelay;
+                OnStaminaChanged?.Invoke(CurrentStamina, playerSO.MaxStamina);
+            }
+
+            // ガードブレイクまたは残スタミナ不足になった場合は即座にガード解除
+            if (!isGuardSuccess || !playerShieldController.CanGuard(CurrentStamina))
+            {
+                isBlocking = false;
+                if (playerAnimation != null)
+                {
+                    playerAnimation.PlayBlock(false);
+                }
+            }
+        }
+
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - finalDamage);
         OnHealthChanged?.Invoke(CurrentHealth, playerSO.MaxHealth);
 
         if (CurrentHealth <= 0f)
         {
             Die(); // 死亡処理を呼び出す
         }
-        else
+        else if (!isGuardSuccess)
         {
+            // ガードしていない、またはガードブレイクしたときのみ被弾アニメーション再生
             if (playerAnimation != null)
             {
-                playerAnimation.PlayTakeDamage(); // ダメージを受けたアニメーションを再生
+                playerAnimation.PlayTakeDamage();
             }
         }
     }
 
-    /// <summary>
-    /// プレイヤーが回復を行う処理を行うメソッド
-    /// </summary>
+    /// <summary>/// プレイヤーが回復を行う処理を行うメソッド/// </summary>
     public void Heal(float amount)
     {
         if (isDead || amount <= 0f) return;
@@ -295,9 +325,7 @@ public class Player_Script_New : MonoBehaviour
         OnHealthChanged?.Invoke(CurrentHealth, playerSO.MaxHealth);
     }
 
-    /// <summary>
-    /// プレイヤーが死亡した際の処理を行うメソッド
-    /// </summary>
+    /// <summary>/// プレイヤーが死亡した際の処理を行うメソッド/// </summary>
     private void Die()
     {
         isDead = true;
@@ -315,9 +343,7 @@ public class Player_Script_New : MonoBehaviour
         OnPlayerDied?.Invoke();
     }
 
-    /// <summary>
-    /// プレイヤーがカメラの向いている方向に滑らかに回転する処理を行うメソッド
-    /// </summary>
+    /// <summary>/// プレイヤーがカメラの向いている方向に滑らかに回転する処理を行うメソッド/// </summary>
     private void RotatePlayerToCamera()
     {
         if (cameraTransform == null) return;
@@ -327,18 +353,14 @@ public class Player_Script_New : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmoothness * Time.deltaTime);
     }
 
-    /// <summary>
-    /// プレイヤーが重力の影響を受ける処理を行うメソッド
-    /// </summary>
+    /// <summary>/// プレイヤーが重力の影響を受ける処理を行うメソッド/// </summary>
     private void ApplyGravity()
     {
         velocity.y -= playerSO.GravityScale * Time.deltaTime;
         characterController.Move(velocity * Time.deltaTime);
     }
 
-    /// <summary>
-    /// プレイヤーが移動する処理を行うメソッド
-    /// </summary>
+    /// <summary>/// プレイヤーが移動する処理を行うメソッド/// </summary>
     private void MovePlayer()
     {
         if (playerInput == null) return;
@@ -366,13 +388,20 @@ public class Player_Script_New : MonoBehaviour
         // 現在の移動速度倍率を初期化
         float currentSpeedMultiplier = 1f;
 
-        if (isSprintingRequested && moveDirection.sqrMagnitude > 0.01f)
+        if (isBlocking && playerShieldController != null)
         {
-            currentSpeedMultiplier = playerSO.SpeedMultiplier;
+            // 盾ごとのガード中移動速度倍率を適用
+            currentSpeedMultiplier = playerShieldController.GetGuardMoveSpeedMultiplier();
+        }
 
+        // スプリント中かつスタミナが十分にある場合、スタミナを消費しつつ移動速度倍率を適用
+        if (isSprintingRequested && playerShieldController != null && playerShieldController.CanGuard(CurrentStamina))
+        {
+            // スプリント中はスタミナを消費し、移動速度倍率を適用
             CurrentStamina = Mathf.Max(0f, CurrentStamina - playerSO.StaminaDrainRate * Time.deltaTime);
             staminaRegenTimer = playerSO.StaminaRegenDelay;
             OnStaminaChanged?.Invoke(CurrentStamina, playerSO.MaxStamina);
+            currentSpeedMultiplier *= playerSO.SpeedMultiplier;
         }
         else
         {
