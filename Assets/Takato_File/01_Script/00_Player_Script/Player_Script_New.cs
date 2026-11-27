@@ -394,8 +394,8 @@ public class Player_Script_New : MonoBehaviour
             currentSpeedMultiplier = playerShieldController.GetGuardMoveSpeedMultiplier();
         }
 
-        // スプリント中かつスタミナが十分にある場合、スタミナを消費しつつ移動速度倍率を適用
-        if (isSprintingRequested && playerShieldController != null && playerShieldController.CanGuard(CurrentStamina))
+        // スプリント中の処理
+        if (isSprintingRequested)
         {
             // スプリント中はスタミナを消費し、移動速度倍率を適用
             CurrentStamina = Mathf.Max(0f, CurrentStamina - playerSO.StaminaDrainRate * Time.deltaTime);
