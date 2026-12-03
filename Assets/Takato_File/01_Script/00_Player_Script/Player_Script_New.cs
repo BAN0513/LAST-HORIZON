@@ -440,6 +440,7 @@ public class Player_Script_New : MonoBehaviour
         }
     }
 
+    /// <summary>/// 軽攻撃の処理を行うメソッド/// </summary>
     private void LightAttack()
     {
         if (playerInput == null) return;
@@ -460,6 +461,7 @@ public class Player_Script_New : MonoBehaviour
         playerInput.ResetAttackInput();
     }
 
+    /// <summary>/// 溜め攻撃の開始処理を行うメソッド/// </summary>
     private void StartCharging()
     {
         isCharging = true;
@@ -476,6 +478,7 @@ public class Player_Script_New : MonoBehaviour
         }
     }
 
+    /// <summary>/// 溜め攻撃の解放処理を行うメソッド/// </summary>
     private void ReleaseChargeAttack()
     {
         isCharging = false;
@@ -505,6 +508,7 @@ public class Player_Script_New : MonoBehaviour
         }
     }
 
+    /// <summary>/// 前転・後転の処理を行うメソッド/// </summary>
     private void Roll()
     {
         if (playerInput == null) return;
@@ -538,6 +542,7 @@ public class Player_Script_New : MonoBehaviour
         playerInput.ResetRollInput();
     }
 
+    /// <summary>/// 前転・後転終了時の処理を行うメソッド/// </summary>
     private void OnRollEndHandler()
     {
         isRolling = false;
@@ -549,12 +554,14 @@ public class Player_Script_New : MonoBehaviour
         }
     }
 
+    /// <summary>/// 攻撃終了時の処理を行うメソッド/// </summary>
     private void OnAttackEndHandler()
     {
         isAttacking = false;
         isCharging = false;
     }
 
+    /// <summary>/// ジャンプの処理を行うメソッド/// </summary>
     private void Jump()
     {
         CurrentStamina = Mathf.Max(0f, CurrentStamina - playerSO.JumpStaminaCost);

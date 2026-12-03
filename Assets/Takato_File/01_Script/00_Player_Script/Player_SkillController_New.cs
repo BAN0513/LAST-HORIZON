@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -8,6 +9,10 @@ public class Player_SkillController_New : MonoBehaviour
 {
     [Header("装着するスキルのSO(スロットに対応するキーで発動します。)")]
     [SerializeField] private Skill_SO_New[] activeSkillSlots;
+
+    [Header("プレイヤーのSO参照")]
+    [SerializeField] private PlayerSO_New playerSO;
+
 
     [Header("テレポートの壁判定レイヤー")]
     [SerializeField] private LayerMask obstacleLayer;
@@ -25,6 +30,16 @@ public class Player_SkillController_New : MonoBehaviour
     // 現在のスキルによる攻撃力加算値
     public int CurrentAttackBonus { get; private set; } = 0;
 
+    /// 現在のスキルゲージ値
+    public float CurrentSkillGauge { get; private set; }
+
+    /// スキルゲージの最大値
+    public float MaxSkillGauge => playerSO != null ? playerSO.MaxSkillGauge : 100f;
+    public event Action<float, float> OnSkillGaugeChanged;
+
+    /// スキルゲージの回復速度
+    private float skillRegenTimer = 0f;
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
@@ -32,13 +47,19 @@ public class Player_SkillController_New : MonoBehaviour
 
     private void Start()
     {
+        if (playerSO != null)
+        {
+            CurrentSkillGauge = playerSO.MaxSkillGauge;
+            OnSkillGaugeChanged?.Invoke(CurrentSkillGauge, playerSO.MaxSkillGauge);
+        }
+
         if (activeSkillSlots != null)
         {
             foreach (var skillSO in activeSkillSlots)
             {
                 if (skillSO != null)
                 {
-                    skillSO.Initialize(); // スキルSOの初期化
+                    skillSO.Initialize();
                 }
             }
         }
@@ -47,8 +68,10 @@ public class Player_SkillController_New : MonoBehaviour
     private void Update()
     {
         HandleTimers(); // スキルのクールタイムや効果時間の更新
+        HandleSkillGaugeRegen(); // スキルゲージの自動回復処理
     }
 
+    /// <summary>/// スキルのクールタイムや効果時間の更新を行うメソッド/// </summary>
     private void HandleTimers()
     {
         if (activeSkillSlots == null) return;
@@ -88,8 +111,17 @@ public class Player_SkillController_New : MonoBehaviour
             return;
         }
 
-        if (skillSO.TryUseSkill())
+        if(CurrentSkillGauge < skillSO.SkillCost)
         {
+            Debug.LogWarning($"[Skill] スキルゲージが不足しています。必要: {skillSO.SkillCost}, 現在: {CurrentSkillGauge}");
+            return;
+        }
+
+        if (skillSO.TryUseSkill())  
+        {
+            // スキルゲージを消費
+            ConsumeSkillGauge(skillSO.SkillCost);
+
             switch (skillSO.SkillType)
             {
                 case SkillType.SpeedBoost:
@@ -223,6 +255,7 @@ public class Player_SkillController_New : MonoBehaviour
         }
     }
 
+    /// <summary>/// 指定されたスロットのスキルのクールタイム残り割合を取得するメソッド/// </summary>
     public float GetCooldownRatio(int slotIndex)
     {
         if (activeSkillSlots != null && slotIndex >= 0 && slotIndex < activeSkillSlots.Length && activeSkillSlots[slotIndex] != null)
@@ -231,4 +264,33 @@ public class Player_SkillController_New : MonoBehaviour
         }
         return 0f;
     }
+
+    /// <summary>/// 一定時間ごとに一定量スキルゲージを回復する処理/// </summary>
+    private void HandleSkillGaugeRegen()
+    {
+        if (playerSO == null) return;
+        if (CurrentSkillGauge >= playerSO.MaxSkillGauge)
+        {
+            skillRegenTimer = 0f;
+            return;
+        }
+
+        skillRegenTimer += Time.deltaTime;
+        if (skillRegenTimer >= playerSO.SkillGaugeRegenInterval)
+        {
+            skillRegenTimer -= playerSO.SkillGaugeRegenInterval;
+            CurrentSkillGauge = Mathf.Min(playerSO.MaxSkillGauge, CurrentSkillGauge + playerSO.SkillGaugeRegenAmount);
+            OnSkillGaugeChanged?.Invoke(CurrentSkillGauge, playerSO.MaxSkillGauge);
+        }
+    }
+
+    /// <summary>/// スキルゲージを消費するメソッド/// </summary>
+    private void ConsumeSkillGauge(float amount)
+    {
+        if (playerSO == null || amount <= 0f) return;
+
+        CurrentSkillGauge = Mathf.Max(0f, CurrentSkillGauge - amount);
+        OnSkillGaugeChanged?.Invoke(CurrentSkillGauge, playerSO.MaxSkillGauge);
+    }
+
 }

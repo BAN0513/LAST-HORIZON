@@ -24,6 +24,8 @@ public class Skill_SO_New : ScriptableObject
     [Header("スキル名・スキルタイプ設定")]
     [SerializeField] private string skillName;
     [SerializeField] private SkillType skillType;
+    [Header("スキルのコスト")]
+    [SerializeField] private float skillCost;
 
     [Header("クールタイム・効果時間設定")]
     [Header("スキルの効果時間(秒)")]
@@ -82,6 +84,7 @@ public class Skill_SO_New : ScriptableObject
     // プロパティ
     public string SkillName => skillName;
     public SkillType SkillType => skillType;
+    public float SkillCost => skillCost;
     public float Duration => duration;
     public float Cooldown => cooldown;
     public float SpeedMultiplier => speedMultiplier;
@@ -105,9 +108,7 @@ public class Skill_SO_New : ScriptableObject
     // クールタイム残り割合
     public float CooldownRemainingRatio => cooldown > 0f ? Mathf.Clamp01(currentCooldownTimer / cooldown) : 0f;
 
-    /// <summary>
-    /// ゲーム開始時にタイマーを初期化する
-    /// </summary>
+    /// <summary>/// ゲーム開始時にタイマーを初期化する/// </summary>
     public void Initialize()
     {
         currentCooldownTimer = 0f;
@@ -115,9 +116,7 @@ public class Skill_SO_New : ScriptableObject
         isSkillActive = false;
     }
 
-    /// <summary>
-    /// タイマー更新処理
-    /// </summary>
+    /// <summary>/// タイマー更新処理/// </summary>
     public void UpdateTimers(float deltaTime, System.Action onSkillEnd)
     {
         // スキル効果中の処理
@@ -139,9 +138,7 @@ public class Skill_SO_New : ScriptableObject
         }
     }
 
-    /// <summary>
-    /// スキル発動チェックとタイマーセット
-    /// </summary>
+    /// <summary>/// スキル発動チェックとタイマーセット/// </summary>
     public bool TryUseSkill()
     {
         if (IsOnCooldown || isSkillActive)

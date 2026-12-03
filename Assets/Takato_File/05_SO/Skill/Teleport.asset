@@ -14,7 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill_SO_New
   skillName: Teleport
   skillType: 2
+  skillCost: 10
   duration: 5
   cooldown: 3
   speedMultiplier: 0
   teleportDistance: 5
+  attackBonus: 0
+  funnelPrefab: {fileID: 0}
+  funnelCount: 0
+  spawnInterval: 0
+  launchDelay: 0
+  spawnHeight: 0
+  spawnRadius: 0
+  funnelSpeed: 0
+  funnelDamage: 0

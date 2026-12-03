@@ -25,3 +25,6 @@ MonoBehaviour:
   jumpHeight: 2
   rollSpeedMultiplier: 1.75
   gravityScale: 9.81
+  maxSkillGauge: 100
+  skillGaugeRegenInterval: 1
+  skillGaugeRegenAmount: 1

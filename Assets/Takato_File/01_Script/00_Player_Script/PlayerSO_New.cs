@@ -40,6 +40,15 @@ public class PlayerSO_New : ScriptableObject
     [Header("重力の設定")]
     [SerializeField] private float gravityScale;
 
+    [Header("スキルゲージ設定")]
+    [Space(10)]
+    [Header("最大スキルゲージ")]
+    [SerializeField] private float maxSkillGauge;
+    [Header("回復が発生する間隔(秒)")]
+    [SerializeField] private float skillGaugeRegenInterval;
+    [Header("一定時間ごとの回復量")]
+    [SerializeField] private float skillGaugeRegenAmount;
+
 
     // プロパティ経由で値を参照できるように設定
     public float MaxHealth => maxHealth;                           // 最大体力のプロパティ
@@ -58,4 +67,8 @@ public class PlayerSO_New : ScriptableObject
     public float JumpHeight => jumpHeight;                         // ジャンプの高さのプロパティ
     public float RollSpeedMultiplier => rollSpeedMultiplier;       // ロール時の移動速度倍率のプロパティ
     public float GravityScale => gravityScale;                     // 重力の設定のプロパティ
+
+    public float MaxSkillGauge => maxSkillGauge;                    // 最大スキルゲージのプロパティ
+    public float SkillGaugeRegenInterval => skillGaugeRegenInterval;// 回復が発生する間隔のプロパティ
+    public float SkillGaugeRegenAmount => skillGaugeRegenAmount;    // 一定時間ごとの回復量のプロパティ
 }

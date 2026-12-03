@@ -14,8 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skill_SO_New
   skillName: AttackBooster
   skillType: 3
+  skillCost: 20
   duration: 3
   cooldown: 10
   speedMultiplier: 0
   teleportDistance: 0
   attackBonus: 50
+  funnelPrefab: {fileID: 0}
+  funnelCount: 0
+  spawnInterval: 0
+  launchDelay: 0
+  spawnHeight: 0
+  spawnRadius: 0
+  funnelSpeed: 0
+  funnelDamage: 0
