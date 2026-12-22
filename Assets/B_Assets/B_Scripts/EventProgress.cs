@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class EventProgress : MonoBehaviour
 {
-    //[SerializeField] private string startText;
     [SerializeField] private string changeText;
     [SerializeField] private GameObject warpPoint;
+    [SerializeField] private WarpPointerController warpPointerController;
     private List<Enemy> enemies = new List<Enemy>();
-    private WarpPointerController warpPointerController;
     private DestinationUI destinationUI;
 
     private void Start()
@@ -27,11 +26,6 @@ public class EventProgress : MonoBehaviour
     {
         if (destinationUI != null)
         {
-            if (warpPointerController == null)
-            {
-                warpPointerController = GameObject.FindWithTag("Player").GetComponentInChildren<WarpPointerController>();
-            }
-            //destinationUI.SetDestinationText(startText);
             warpPointerController.DestroyWarpPoint();
         }
     }

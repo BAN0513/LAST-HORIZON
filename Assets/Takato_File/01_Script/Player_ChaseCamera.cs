@@ -46,7 +46,9 @@ public class Player_ChaseCamera : MonoBehaviour
         //ポーズ中、またはプレイヤー死亡中はカメラ回転操作を行わない
         bool isPaused = PausManeger.ToPause;
         bool isDead = (playerScript != null && playerScript.IsDead);
+        bool isHitStop = HitStopController.IsHitStop;
 
+        if (isHitStop) { return; }
         if (!isPaused && !isDead)
         {
             // マウス入力を取得

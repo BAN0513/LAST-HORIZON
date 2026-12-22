@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Takato;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 public abstract class Enemy : MonoBehaviour
@@ -26,7 +27,7 @@ public abstract class Enemy : MonoBehaviour
     protected bool isLookPlayer = true;
 
     //“G‚ªUŒ‚‚³‚ê‚½Œã‚É˜A‘±‚ÅUŒ‚‚ª“–‚½‚ç‚È‚¢‚æ‚¤‚É‚·‚é‚½‚ß‚Ì•Ï”
-    protected float invincibilityTime  = 0.5f;
+    protected float invincibilityTime  = 0.1f;
     protected float invincibilityTimer = 0;
 
     private float lotteryTime;
@@ -83,6 +84,8 @@ public abstract class Enemy : MonoBehaviour
     private Renderer[] objRenderer;
     private SkinnedMeshRenderer[] meshRenderer;
 
+    [SerializeField] private HitStopController hitStopController;
+
     private void Awake()
     {
         Agent = GetComponent<NavMeshAgent>();
@@ -107,16 +110,6 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Start()
     {
         IsAction = false;
-
-        //foreach (var obj in objRenderer)
-        //{
-        //    obj.material.color = new Color32(255, 255, 255, 0);
-        //}
-
-        //foreach(var obj in meshRenderer)
-        //{
-        //    obj.material.color = new Color32(0, 0, 0, 0);
-        //}
 
         if (hpSliider != null)
         {
@@ -415,6 +408,8 @@ public abstract class Enemy : MonoBehaviour
 
         if (sound != null) { sound.PlaySE(seNumber); }
         if (enemyBaseState != EnemyBaseState.Contact) { ContactAnimation(); }  //–¢”­Œ©ó‘Ô‚Ìê‡‚Í‹­§“I‚É”­Œ©ó‘Ô‚É•ÏX‚·‚é
+
+        hitStopController.HitStopStart();
 
         damage -= (enemySO.def - DebufDEF);
         if (damage <= 0) { return; }

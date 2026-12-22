@@ -124,6 +124,7 @@ MonoBehaviour:
   enemySO: {fileID: 11400000, guid: 50755ab840af6c040821dbbc4ae7a883, type: 2}
   hpSliider: {fileID: 1878319838695366945}
   isNoObstacleAvoidance: 0
+  hitStopController: {fileID: 0}
 --- !u!114 &149284292358315769
 MonoBehaviour:
   m_ObjectHideFlags: 0

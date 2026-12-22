@@ -122,6 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestinationUI
   text_Destination: {fileID: 4571101882123054933}
+  testWarp: {fileID: 0}
 --- !u!1 &6898631277739878724
 GameObject:
   m_ObjectHideFlags: 0
@@ -156,8 +157,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 248, y: -1}
-  m_SizeDelta: {x: 780.2355, y: 180.3397}
+  m_AnchoredPosition: {x: 848.0799, y: -1}
+  m_SizeDelta: {x: 3180.5557, y: 180.3397}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1814736039146154296
 CanvasRenderer:
@@ -188,7 +189,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: f39ec9055383adc4d9a99cd36e999be1, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -313,7 +314,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarpPointerController
   warpObj: {fileID: 0}
-  testWarp: {fileID: 0}
 --- !u!1 &8977710378107550172
 GameObject:
   m_ObjectHideFlags: 0
