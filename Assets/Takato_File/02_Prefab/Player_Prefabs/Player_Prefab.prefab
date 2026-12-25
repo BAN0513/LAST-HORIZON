@@ -141,6 +141,9 @@ PrefabInstance:
       addedObject: {fileID: 2476927780901578702}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: edbfee43956c260448033c2f5a0baaf7, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 8680384597075740704}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: edbfee43956c260448033c2f5a0baaf7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1402876738045510776}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: edbfee43956c260448033c2f5a0baaf7, type: 3}
@@ -175,6 +178,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: edbfee43956c260448033c2f5a0baaf7, type: 3}
   m_PrefabInstance: {fileID: 5728995472722431997}
   m_PrefabAsset: {fileID: 0}
+--- !u!81 &8680384597075740704
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845893911588909740}
+  m_Enabled: 1
 --- !u!143 &1402876738045510776
 CharacterController:
   m_ObjectHideFlags: 0
@@ -248,6 +259,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 10017f02f9b8e684caa76a7798941ac2, type: 2}
   - {fileID: 11400000, guid: 7c4236a73cc9cf548b21403bcbe1fde6, type: 2}
   - {fileID: 11400000, guid: 36b5657e42f039a41813499d9512160e, type: 2}
+  playerSO: {fileID: 11400000, guid: 7904e388a35fd5f438e480d683f27a37, type: 2}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 4294967295
