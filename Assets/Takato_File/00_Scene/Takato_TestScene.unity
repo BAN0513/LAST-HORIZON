@@ -595,6 +595,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &368845315 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 56609770559436359, guid: eccd73c9446a2c64db04774d8f08a202, type: 3}
+  m_PrefabInstance: {fileID: 1605609600}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &368845316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368845315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f265e22cd265bc498dfb53196b57393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStopController
+  hitStopTime: 0.1
+  shakePower: 0.2
 --- !u!1 &383366149
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,6 +1863,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3113847619613122001, guid: eccd73c9446a2c64db04774d8f08a202, type: 3}
+      propertyPath: hitStopController
+      value: 
+      objectReference: {fileID: 368845316}
     - target: {fileID: 3713859532431908425, guid: eccd73c9446a2c64db04774d8f08a202, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -1927,7 +1950,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 56609770559436359, guid: eccd73c9446a2c64db04774d8f08a202, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 368845316}
   m_SourcePrefab: {fileID: 100100000, guid: eccd73c9446a2c64db04774d8f08a202, type: 3}
 --- !u!1 &1632952731
 GameObject:
@@ -2419,6 +2445,9 @@ MonoBehaviour:
   rotationSpeed: 1
   minPitch: -20
   maxPitch: 60
+  shakeDuration: 0.25
+  shakeMagnitude: 0.2
+  guardShakeMultiplier: 1
 --- !u!1 &1998381214
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,7 +27,8 @@ public class Player_Script_New : MonoBehaviour
     public float CurrentHealth { get; private set; }
     public float CurrentStamina { get; private set; }
     public bool IsDead => isDead;
-    public bool IsBlocking => isBlocking; // 外部からブロック中か参照可能にする
+    public bool IsBlocking => isBlocking;
+    public event Action<bool> OnDamaged; 
 
     // イベント定義
     public event Action<float, float> OnHealthChanged;  // (現在体力, 最大体力)
@@ -301,6 +302,9 @@ public class Player_Script_New : MonoBehaviour
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - finalDamage);
         OnHealthChanged?.Invoke(CurrentHealth, playerSO.MaxHealth);
+
+        // 被弾イベントを発火
+        OnDamaged?.Invoke(isGuardSuccess);
 
         if (CurrentHealth <= 0f)
         {
