@@ -10,6 +10,9 @@ public class Enemy_WolfBoss : Enemy_FourLegs
     [Header("レーザーのプレハブ")]
     [SerializeField] private GameObject laserObj;
 
+    [Header("ヘイローのオブジェクト")]
+    [SerializeField] private GameObject heiroObj;
+
     public Enemy_WolfBossAnimatorController wolf_Anim;
 
     public bool IsGuard { get; set; }
@@ -99,6 +102,11 @@ public class Enemy_WolfBoss : Enemy_FourLegs
         laserController.Damage = currentAction.damage;
         laserController.Target = Target.gameObject;
         Destroy(laser, 5.0f);
+    }
+
+    public void HeiroActive()
+    {
+        heiroObj.SetActive(true);
     }
 }
 

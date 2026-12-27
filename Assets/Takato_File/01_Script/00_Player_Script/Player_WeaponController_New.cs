@@ -130,9 +130,9 @@ public class Player_WeaponController_New : MonoBehaviour
 
     public void OnWeaponTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy") || other.GetComponent<Enemy>() != null)
+        if (other.CompareTag("Enemy") || other.GetComponentsInParent<Enemy>() != null)
         {
-            Enemy enemy = other.GetComponent<Enemy>();
+            Enemy enemy = other.GetComponentInParent<Enemy>();
 
             if (enemy != null && !hitEnemies.Contains(enemy))
             {

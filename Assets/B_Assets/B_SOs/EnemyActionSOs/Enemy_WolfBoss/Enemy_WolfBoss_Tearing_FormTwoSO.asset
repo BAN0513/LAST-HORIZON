@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_WolfBoss_Tearing_FormTwoSO
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_WolfBoss_Tearing_FormTwoSO
   actionName: "\u5207\u308A\u88C2\u304D"
-  minDis: 100
+  minDis: 0
   maxDis: 5
   baseProbability: 25
   damage: 250
